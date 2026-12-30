@@ -1,0 +1,7 @@
+fields:
+    booking_link:
+        label: Booking link
+        comment: In Smarfle, open Calendar, then Booking Settings, and copy your booking link.
+        placeholder: https://www.smarfle.com/p/your-business/book
+        required: true
+        span: full

@@ -1,0 +1,23 @@
+{% set link = __SELF__.link %}
+{% set display = __SELF__.property('display') %}
+{% set thankYou = __SELF__.thankYouUrl %}
+{% if not link %}
+    {% if __SELF__.showNote %}
+        <p>Smarfle Booking: add your booking link in Settings, Smarfle Booking.</p>
+    {% endif %}
+{% elseif display in ['button', 'right', 'left'] %}
+    <a
+        href="{{ link.pageUrl }}"
+        class="smarfle-booking-button{{ display != 'button' ? ' smarfle-booking-floating smarfle-booking-' ~ display }}"
+        style="background-color: {{ __SELF__.color }}; color: {{ __SELF__.textColor }}"
+        data-smarfle-booking-open="{{ link.formUrl }}"
+        data-form-title="Online booking form"
+        data-close-text="Close"
+        {% if thankYou %}data-thank-you="{{ thankYou }}"{% endif %}
+    >{{ __SELF__.property('buttonText') ?: 'Book now' }}</a>
+{% else %}
+    <div class="smarfle-booking">
+        <iframe title="Online booking form" data-smarfle-booking="{{ link.formUrl }}" {% if thankYou %}data-thank-you="{{ thankYou }}"{% endif %}></iframe>
+        <noscript><a href="{{ link.pageUrl }}">Book online</a></noscript>
+    </div>
+{% endif %}

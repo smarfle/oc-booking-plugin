@@ -1,0 +1,85 @@
+.smarfle-booking iframe,
+.smarfle-booking-dialog iframe {
+  display: block;
+  width: 100%;
+  height: 640px;
+  border: 0;
+}
+
+.smarfle-booking-button {
+  display: inline-block;
+  padding: 0.75em 1.5em;
+  border-radius: 0.5em;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.smarfle-booking-button:hover {
+  filter: brightness(0.92);
+}
+
+.smarfle-booking-button:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: -6px;
+}
+
+.smarfle-booking-floating {
+  position: fixed;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  z-index: 900;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+}
+
+.smarfle-booking-right {
+  right: 1.25rem;
+}
+
+.smarfle-booking-left {
+  left: 1.25rem;
+}
+
+/* A page that already shows the form needs no floating button */
+body:has(.smarfle-booking) .smarfle-booking-floating {
+  display: none;
+}
+
+.smarfle-booking-dialog {
+  box-sizing: border-box;
+  width: min(800px, calc(100vw - 1.5rem));
+  max-width: none;
+  max-height: calc(100dvh - 1.5rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+.smarfle-booking-dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+.smarfle-booking-close {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 1;
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0.5rem 0.5rem 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+html:has(.smarfle-booking-dialog[open]) {
+  overflow: hidden;
+}

@@ -1,0 +1,24 @@
+{
+    "name": "smarfle/booking-plugin",
+    "type": "october-plugin",
+    "description": "Adds your Smarfle online booking form and a Book now button to an October CMS site.",
+    "license": "MIT",
+    "keywords": ["october", "october cms", "booking", "online booking", "appointments", "scheduling", "home services", "smarfle"],
+    "homepage": "https://www.smarfle.com",
+    "authors": [
+        {
+            "name": "Smarfle",
+            "homepage": "https://www.smarfle.com"
+        }
+    ],
+    "support": {
+        "email": "support@smarfle.com",
+        "issues": "https://github.com/smarfle/oc-booking-plugin/issues",
+        "source": "https://github.com/smarfle/oc-booking-plugin"
+    },
+    "require": {
+        "php": ">=8.2",
+        "october/rain": "^4.0",
+        "composer/installers": "~1.0 || ~2.0"
+    }
+}
